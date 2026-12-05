@@ -191,16 +191,42 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (min-width:900px){html{font-size:120%}}
 
 @media (min-width:900px){.pbtns a{height:240px}}
+
+/* ---- top bar ---- */
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ground);z-index:30}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ground);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 24px;padding:10px max(clamp(16px,4vw,40px),env(safe-area-inset-right,0px)) 10px max(clamp(16px,4vw,40px),env(safe-area-inset-left,0px))}
+.brand{font-size:1.5rem;line-height:1.1;color:var(--ink);text-decoration:none}
+.topbar nav{display:flex;align-items:center;gap:2px 6px;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+.topbar nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-size:.9375rem;line-height:1;padding:10px 12px;border-bottom:2px solid transparent}
+.topbar nav a:hover{border-bottom-color:var(--muted)}
+.topbar nav a[aria-current="page"]{border-bottom-color:var(--accent);font-weight:600}
+.topbar nav a.res{border:1.5px solid var(--ink);border-radius:3px;font-weight:600;margin-left:6px}
+.topbar nav a.res:hover{background:var(--ink);color:var(--ground)}
+.topbar a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:900px){
+  .bar-in{max-width:952px;padding-left:28px;padding-right:28px}
+  .brand{font-size:1.35rem}
+  .topbar nav a{font-size:.8rem;padding:9px 11px}
+}
+/* ---- cover tweaks ---- */
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.photo img{width:min(340px,100%);max-width:none}
+@media (min-width:880px){.cover-hero{grid-template-columns:1fr auto}}
+@media (min-width:900px){.photo img{width:min(486px,100%)}}
+
+@media (max-width:819px){.head h1{font-size:clamp(2.4rem,11vw,5rem);overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
-<div class="wrap" id="top">
+<div id="top"></div>
+<header class="topbar"><div class="bar-in"><a class="brand disp" href="index.html">Daichi Collins</a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="projects.html#damper-dynamometer">Damper Dynamometer</a><a href="projects.html#drift">Drift</a><a href="projects.html#spinsense">SpinSense</a><a class="res" href="Daichi_Resume.pdf" target="_blank" rel="noopener">Resume</a></nav></div></header>
+<div class="wrap">
 
-<header class="top">
-  <span class="name disp"><a href="index.html">Daichi Collins</a></span>
-  <span class="role">Mechanical engineering portfolio</span>
-  <a class="homebtn" href="index.html">&larr; Home</a>
-</header>
+
 <nav class="pwrap" aria-label="Projects">
   <ul class="pbtns"><li><a href="#damper-dynamometer"><span><span class="num">01</span><span class="ttl disp">Damper Dynamometer</span><span class="sub2">Formula SAE test rig</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li><li><a href="#drift"><span><span class="num">02</span><span class="ttl disp">Drift</span><span class="sub2">Programming language &amp; IDE</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li><li><a href="#spinsense"><span><span class="num">03</span><span class="ttl disp">SpinSense</span><span class="sub2">Laundry room monitor</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li></ul>
 </nav>
